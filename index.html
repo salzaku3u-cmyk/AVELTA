@@ -1,0 +1,1540 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AVELTA — Smarter Finance, Brighter Tomorrow</title>
+  <meta name="description" content="AVELTA membantu generasi Milenial dan Gen Z mengelola keuangan otomatis dengan sinkronisasi 10 akun bank & e-wallet, scan struk OCR, AI Smart Financial Advisor, dan fitur satuan À La Carte." />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+          },
+          colors: {
+            avelta: {
+              aqua: '#14B8A6',
+              teal: '#0D9488',
+              mint: '#F0FDFA',
+              dark: '#0F172A',
+            }
+          },
+          boxShadow: {
+            'soft': '0 10px 35px -10px rgba(13, 148, 136, 0.16)',
+            'card': '0 4px 24px -4px rgba(15, 23, 42, 0.06)',
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: #FFFFFF;
+      color: #0F172A;
+    }
+    .view-section {
+      display: none;
+      animation: fadeIn 0.28s ease-out;
+    }
+    .view-section.active {
+      display: block;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-9px); }
+    }
+    @keyframes popBubble {
+      0% { opacity: 0; transform: scale(0.93) translateY(5px); }
+      65% { opacity: 1; transform: scale(1.02) translateY(-1px); }
+      100% { opacity: 1; transform: scale(1) translateY(0); }
+    }
+    .animate-float {
+      animation: floatSlow 3.8s ease-in-out infinite;
+    }
+    .animate-bubble {
+      animation: popBubble 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .nav-link.active {
+      color: #0D9488;
+      font-weight: 700;
+    }
+    .nav-link.active::after {
+      content: '';
+      display: block;
+      height: 2px;
+      background-color: #14B8A6;
+      border-radius: 9999px;
+      margin-top: 2px;
+    }
+    /* Gelembung Bicara Komik (Speech Bubble) */
+    .comic-bubble {
+      position: relative;
+      background: #FFFFFF;
+      border: 2.5px solid #0D9488;
+      border-radius: 1.5rem;
+      box-shadow: 5px 5px 0px #0D9488;
+    }
+    /* Ekor gelembung mengarah ke atas (menuju maskot di layar kecil) */
+    .comic-bubble::before {
+      content: '';
+      position: absolute;
+      top: -15px;
+      left: 50%;
+      transform: translateX(-50%);
+      border-width: 0 13px 15px 13px;
+      border-style: solid;
+      border-color: transparent transparent #0D9488 transparent;
+    }
+    .comic-bubble::after {
+      content: '';
+      position: absolute;
+      top: -11px;
+      left: 50%;
+      transform: translateX(-50%);
+      border-width: 0 10px 12px 10px;
+      border-style: solid;
+      border-color: transparent transparent #FFFFFF transparent;
+    }
+    /* Ekor gelembung mengarah ke kiri (menuju maskot di layar sm+) */
+    @media (min-width: 640px) {
+      .comic-bubble::before {
+        top: 50%;
+        left: -16px;
+        transform: translateY(-50%);
+        border-width: 12px 16px 12px 0;
+        border-color: transparent #0D9488 transparent transparent;
+      }
+      .comic-bubble::after {
+        top: 50%;
+        left: -12px;
+        transform: translateY(-50%);
+        border-width: 9px 13px 9px 0;
+        border-color: transparent #FFFFFF transparent transparent;
+      }
+    }
+  </style>
+</head>
+<body class="bg-white text-slate-900 antialiased selection:bg-teal-100 selection:text-teal-900">
+
+  <!-- ==================== NAVBAR ==================== -->
+  <header class="sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b border-teal-100">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between py-3">
+        <!-- Bingkai Logo AVELTA -->
+        <a href="#avelta/beranda" class="flex items-center gap-3 group focus:outline-none">
+          <div class="h-12 w-36 sm:w-40 flex items-center justify-start overflow-hidden rounded-lg bg-white">
+            <img
+              src="AVELTA (1).PNG"
+              alt="Logo AVELTA"
+              class="h-full w-full object-contain object-left transition-transform duration-200 group-hover:scale-[1.02]"
+              onerror="if(this.src.indexOf('AVELTA.PNG')===-1){this.src='AVELTA.PNG';}else{this.style.display='none';this.nextElementSibling.classList.remove('hidden');}"
+            />
+            <span class="hidden text-xl font-extrabold tracking-tight text-teal-700">AVELTA</span>
+          </div>
+        </a>
+
+        <!-- Menu Desktop -->
+        <nav class="hidden md:flex items-center gap-8" aria-label="Navigasi Utama">
+          <a href="#avelta/beranda" data-route="beranda" class="nav-link text-sm font-medium text-slate-600 hover:text-teal-600 transition-colors">
+            Beranda
+          </a>
+          <a href="#avelta/harga" data-route="harga" class="nav-link text-sm font-medium text-slate-600 hover:text-teal-600 transition-colors">
+            Harga
+          </a>
+          <a href="#avelta/tim" data-route="tim" class="nav-link text-sm font-medium text-slate-600 hover:text-teal-600 transition-colors">
+            Tim
+          </a>
+        </nav>
+
+        <!-- Tombol CTA Utama Desktop (Download Aplikasi) & Hamburger Mobile -->
+        <div class="flex items-center gap-3">
+          <button
+            type="button"
+            onclick="openDownloadModal('Aplikasi AVELTA (Android & iOS)')"
+            class="hidden sm:inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-full text-sm font-semibold text-white bg-teal-500 hover:bg-teal-600 active:bg-teal-700 shadow-sm transition-all cursor-pointer"
+          >
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
+            </svg>
+            <span>Download Aplikasi</span>
+          </button>
+
+          <button
+            id="mobileMenuBtn"
+            type="button"
+            aria-label="Buka Menu"
+            aria-expanded="false"
+            onclick="toggleMobileMenu()"
+            class="md:hidden inline-flex items-center justify-center p-2.5 rounded-xl text-slate-700 hover:text-teal-600 hover:bg-teal-50 transition-colors"
+          >
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path id="menuIconOpen" stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+              <path id="menuIconClose" class="hidden" stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Menu Mobile -->
+    <div id="mobileMenu" class="hidden md:hidden bg-white border-t border-teal-100 px-4 pt-3 pb-5 space-y-2 shadow-lg">
+      <a href="#avelta/beranda" data-route="beranda" onclick="closeMobileMenu()" class="mobile-nav-link block px-3.5 py-2.5 rounded-xl text-sm font-semibold text-slate-700 hover:bg-teal-50 hover:text-teal-700">
+        Beranda
+      </a>
+      <a href="#avelta/harga" data-route="harga" onclick="closeMobileMenu()" class="mobile-nav-link block px-3.5 py-2.5 rounded-xl text-sm font-semibold text-slate-700 hover:bg-teal-50 hover:text-teal-700">
+        Harga
+      </a>
+      <a href="#avelta/tim" data-route="tim" onclick="closeMobileMenu()" class="mobile-nav-link block px-3.5 py-2.5 rounded-xl text-sm font-semibold text-slate-700 hover:bg-teal-50 hover:text-teal-700">
+        Tim
+      </a>
+      <div class="pt-2">
+        <button
+          type="button"
+          onclick="closeMobileMenu(); openDownloadModal('Aplikasi AVELTA (Android & iOS)')"
+          class="w-full py-3 px-4 rounded-full text-sm font-semibold text-white bg-teal-500 hover:bg-teal-600 transition-colors flex items-center justify-center gap-2"
+        >
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
+          </svg>
+          <span>Download Aplikasi</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== MAIN CONTENT ==================== -->
+  <main>
+
+    <!-- =========================================================
+         VIEW 1: BERANDA (#avelta/beranda)
+         ========================================================= -->
+    <section id="view-beranda" class="view-section active">
+
+      <!-- 1. HERO SECTION -->
+      <div class="relative overflow-hidden bg-gradient-to-b from-[#F0FDFA] via-white to-white pt-10 pb-16 lg:pt-14 lg:pb-24">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-10 items-center">
+
+            <!-- Kolom Teks Hero -->
+            <div class="lg:col-span-6 space-y-6">
+              <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-teal-50 border border-teal-200 text-teal-700 text-xs sm:text-sm font-semibold">
+                <span class="w-2 h-2 rounded-full bg-teal-500 animate-pulse"></span>
+                <span>Smarter Finance, Brighter Tomorrow</span>
+              </div>
+
+              <h1 class="text-3xl sm:text-5xl lg:text-[3.2rem] font-extrabold text-slate-900 leading-[1.15] tracking-tight">
+                Kendalikan Arus Kas Tanpa Ribet Catat Manual.
+              </h1>
+
+              <p class="text-base sm:text-lg text-slate-600 leading-relaxed max-w-2xl">
+                Dirancang untuk ritme cepat Milenial &amp; Gen Z. Sinkronkan 2 akun gratis hingga 10 akun penuh (5 Bank + 5 E-Wallet) secara <em>read-only</em>, pindai struk belanja lewat OCR, dan cek kebocoran pos jajan bersama AI Smart Financial Advisor.
+              </p>
+
+              <!-- Tombol Aksi Utama -->
+              <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5 pt-2">
+                <button
+                  type="button"
+                  onclick="openDownloadModal('Aplikasi AVELTA (Android & iOS)')"
+                  class="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full text-sm sm:text-base font-bold text-white bg-teal-500 hover:bg-teal-600 shadow-soft transition-all cursor-pointer"
+                >
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
+                  </svg>
+                  <span>Download Aplikasi</span>
+                </button>
+                <a
+                  href="#avelta/harga"
+                  class="inline-flex items-center justify-center px-7 py-3.5 rounded-full text-sm sm:text-base font-semibold text-teal-700 bg-white border border-teal-200 hover:bg-teal-50 transition-all"
+                >
+                  Lihat Paket &amp; Fitur À La Carte
+                </a>
+              </div>
+
+              <!-- Highlight Ringkas -->
+              <div class="grid grid-cols-3 gap-4 pt-4 max-w-lg border-t border-teal-100">
+                <div>
+                  <p class="text-xl sm:text-2xl font-extrabold text-teal-600">10 Akun</p>
+                  <p class="text-xs sm:text-sm text-slate-500">5 Bank + 5 E-Wallet</p>
+                </div>
+                <div>
+                  <p class="text-xl sm:text-2xl font-extrabold text-teal-600">Rp 9.999</p>
+                  <p class="text-xs sm:text-sm text-slate-500">Fitur Satuan À La Carte</p>
+                </div>
+                <div>
+                  <p class="text-xl sm:text-2xl font-extrabold text-teal-600">Read-Only</p>
+                  <p class="text-xs sm:text-sm text-slate-500">Standar SNAP BI</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Kolom Pratinjau Aplikasi + Maskot Besar Lepas (Tanpa Bingkai Kotak) & Speech Bubble Komik -->
+            <div class="lg:col-span-6 space-y-6">
+
+              <!-- Area Maskot Besar Tanpa Bingkai Kotak + Gelembung Bicara Komik -->
+              <div class="flex flex-col sm:flex-row items-center gap-4 sm:gap-5">
+                <!-- Gambar Maskot Besar & Menonjol Tanpa Frame/Border/Kotak -->
+                <button
+                  type="button"
+                  onclick="cycleMascotTip()"
+                  title="Klik maskot AVELTA untuk sapaan & tips keuangan"
+                  class="relative shrink-0 group cursor-pointer focus:outline-none animate-float"
+                >
+                  <img
+                    src="maskot.jfif"
+                    alt="Maskot Resmi AVELTA"
+                    class="w-48 h-48 sm:w-56 sm:h-56 lg:w-60 lg:h-60 object-contain drop-shadow-md transition-transform duration-200 group-hover:scale-105 group-active:scale-95 mix-blend-multiply"
+                    onerror="if(this.src.indexOf('kepala_maskot.jfif')===-1){this.src='kepala_maskot.jfif';}else{this.style.display='none';this.nextElementSibling.classList.remove('hidden');}"
+                  />
+                  <span class="hidden text-base font-extrabold text-teal-700 px-6 py-10">AVA Mascot</span>
+                  <span class="block mt-1 mx-auto w-fit px-3.5 py-1 rounded-full bg-teal-600 text-white text-xs font-extrabold tracking-wide shadow-sm group-hover:bg-teal-700 transition-colors">
+                    Klik Maskot untuk Tips!
+                  </span>
+                </button>
+
+                <!-- Gelembung Bicara (Speech Bubble) Bergaya Komik -->
+                <div class="flex-1 w-full">
+                  <div id="comicSpeechBubble" class="comic-bubble p-4 sm:p-5 animate-bubble">
+                    <div class="flex items-center justify-between gap-2 mb-1.5">
+                      <div class="flex items-center gap-1.5">
+                        <img src="kepala_maskot.jfif" alt="Ikon AVA" class="w-5 h-5 object-contain rounded-full" onerror="this.style.display='none'" />
+                        <span class="text-[11px] font-extrabold uppercase tracking-wider text-teal-700">AVA • Tips Finansial</span>
+                      </div>
+                      <span id="tipCounterBadge" class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-teal-50 text-teal-700 border border-teal-200">
+                        1 / 5
+                      </span>
+                    </div>
+                    <p id="mascotSpeechText" class="text-xs sm:text-sm text-slate-800 leading-relaxed font-semibold">
+                      "Halo! Aku AVA. Aturan 50/30/20 bikin gaji aman: sisihkan 20% tabungan di awal gajian sebelum jajan kopi kekinian!"
+                    </p>
+                    <div class="mt-2.5 flex justify-end">
+                      <button
+                        type="button"
+                        onclick="cycleMascotTip()"
+                        class="inline-flex items-center gap-1 text-xs font-extrabold text-teal-600 hover:text-teal-800 cursor-pointer"
+                      >
+                        <span>Ganti tips</span>
+                        <span>&rarr;</span>
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Ringkasan Pratinjau Modul Aplikasi -->
+              <div class="bg-white rounded-3xl border border-teal-100 shadow-soft p-5">
+                <div class="flex items-center justify-between pb-3.5 border-b border-slate-100">
+                  <div>
+                    <p class="text-[11px] font-bold uppercase tracking-wider text-teal-600">Pratinjau Ekosistem AVELTA</p>
+                    <p class="text-base sm:text-lg font-extrabold text-slate-900">Konsolidasi Multi-Akun &amp; AI Audit</p>
+                  </div>
+                  <span class="px-3 py-1 rounded-full text-xs font-semibold bg-teal-50 text-teal-700 border border-teal-200">
+                    Read-Only Sync
+                  </span>
+                </div>
+
+                <div class="mt-3.5 grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                  <div class="flex items-center justify-between p-3 rounded-2xl bg-[#F0FDFA] border border-teal-100">
+                    <div class="flex items-center gap-2.5">
+                      <div class="w-8 h-8 rounded-xl bg-teal-500 text-white font-bold text-[11px] flex items-center justify-center shrink-0">SYNC</div>
+                      <div>
+                        <p class="text-xs sm:text-sm font-bold text-slate-800">5 Bank + 5 E-Wallet</p>
+                        <p class="text-[11px] text-slate-500">10× Instant Sync Real-Time</p>
+                      </div>
+                    </div>
+                    <span class="text-[11px] font-bold text-teal-700 bg-white px-2 py-0.5 rounded-full border border-teal-200">SNAP BI</span>
+                  </div>
+
+                  <div class="flex items-center justify-between p-3 rounded-2xl bg-slate-50 border border-slate-100">
+                    <div class="flex items-center gap-2.5">
+                      <div class="w-8 h-8 rounded-xl bg-teal-600 text-white font-bold text-[11px] flex items-center justify-center shrink-0">AI</div>
+                      <div>
+                        <p class="text-xs sm:text-sm font-bold text-slate-800">OCR Struk &amp; Audit 1× Klik</p>
+                        <p class="text-[11px] text-slate-500">Deteksi kebocoran pos belanja</p>
+                      </div>
+                    </div>
+                    <span class="text-[11px] font-bold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-full border border-emerald-200">Otomatis</span>
+                  </div>
+                </div>
+              </div>
+
+            </div>
+
+          </div>
+        </div>
+      </div>
+
+      <!-- 2. FITUR UTAMA (SESUAI SKEMA TUGAS 6) -->
+      <div id="fitur-utama" class="py-16 lg:py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="text-center max-w-2xl mx-auto mb-12">
+            <span class="text-xs font-bold uppercase tracking-widest text-teal-600">Fitur Utama AVELTA</span>
+            <h2 class="mt-2 text-2xl sm:text-4xl font-extrabold text-slate-900">
+              Semua Kebutuhan Finansial dalam Satu Ekosistem
+            </h2>
+            <p class="mt-3 text-sm sm:text-base text-slate-600">
+              Mulai dari 2 akun gratis hingga 10 akun penuh, dilengkapi modul satuan À La Carte serba Rp 9.999.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+            <!-- Fitur 1: Sync Multi-Akun Bank & E-Wallet -->
+            <div class="p-6 rounded-3xl bg-[#F0FDFA] border border-teal-100 hover:border-teal-300 transition-all flex flex-col justify-between">
+              <div>
+                <div class="w-12 h-12 rounded-2xl bg-teal-500 text-white flex items-center justify-center mb-5 shadow-sm">
+                  <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4m0 0l4 4m-4-4l4-4" />
+                  </svg>
+                </div>
+                <h3 class="text-lg font-bold text-slate-900 mb-2">Sync Multi-Akun Bank &amp; E-Wallet</h3>
+                <p class="text-sm text-slate-600 leading-relaxed">
+                  Tersedia <strong>2 akun bawaan</strong> di paket Free (1 Bank + 1 E-Wallet) hingga <strong>10 akun penuh</strong> di paket Premium (5 Bank + 5 E-Wallet), termasuk <em>10× Instant Sync Real-Time</em> dan <em>Cetak Laporan Mutasi PDF Resmi</em>.
+                </p>
+              </div>
+              <button type="button" onclick="openFeatureModal('sync')" class="mt-5 inline-flex items-center gap-1.5 text-xs font-bold text-teal-700 hover:text-teal-900 cursor-pointer">
+                <span>Pelajari detail sinkronisasi</span>
+                <span>&rarr;</span>
+              </button>
+            </div>
+
+            <!-- Fitur 2: Scan Struk Belanja OCR -->
+            <div class="p-6 rounded-3xl bg-white border border-slate-200 hover:border-teal-300 shadow-card transition-all flex flex-col justify-between">
+              <div>
+                <div class="w-12 h-12 rounded-2xl bg-teal-50 text-teal-600 border border-teal-200 flex items-center justify-center mb-5">
+                  <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z" />
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M15 13a3 3 0 11-6 0 3 3 0 016 0z" />
+                  </svg>
+                </div>
+                <h3 class="text-lg font-bold text-slate-900 mb-2">Scan Struk Belanja OCR</h3>
+                <p class="text-sm text-slate-600 leading-relaxed">
+                  Pencatatan dan kategorisasi transaksi otomatis dari foto struk belanja tunai maupun digital yang dipadukan langsung dengan riwayat mutasi rekeningmu.
+                </p>
+              </div>
+              <button type="button" onclick="openFeatureModal('ocr')" class="mt-5 inline-flex items-center gap-1.5 text-xs font-bold text-teal-700 hover:text-teal-900 cursor-pointer">
+                <span>Lihat cara kerja OCR</span>
+                <span>&rarr;</span>
+              </button>
+            </div>
+
+            <!-- Fitur 3: AI Smart Financial Advisor & Audit 1x Klik -->
+            <div class="p-6 rounded-3xl bg-white border border-slate-200 hover:border-teal-300 shadow-card transition-all flex flex-col justify-between">
+              <div>
+                <div class="w-12 h-12 rounded-2xl bg-teal-50 text-teal-600 border border-teal-200 flex items-center justify-center mb-5">
+                  <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z" />
+                  </svg>
+                </div>
+                <h3 class="text-lg font-bold text-slate-900 mb-2">AI Smart Financial Advisor &amp; Audit 1× Klik</h3>
+                <p class="text-sm text-slate-600 leading-relaxed">
+                  Deteksi kebocoran pos belanja harian, analisis arus kas otomatis, dan rekomendasi hemat cerdas yang dipersonalisasi sesuai kebiasaan transaksimu.
+                </p>
+              </div>
+              <button type="button" onclick="openFeatureModal('ai')" class="mt-5 inline-flex items-center gap-1.5 text-xs font-bold text-teal-700 hover:text-teal-900 cursor-pointer">
+                <span>Detail AI Financial Audit</span>
+                <span>&rarr;</span>
+              </button>
+            </div>
+
+            <!-- Fitur 4: Fitur Satuan À La Carte (Serba Rp 9.999) -->
+            <div class="p-6 rounded-3xl bg-[#F0FDFA] border border-teal-100 hover:border-teal-300 transition-all flex flex-col justify-between">
+              <div>
+                <div class="w-12 h-12 rounded-2xl bg-teal-600 text-white flex items-center justify-center mb-5 shadow-sm">
+                  <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4" />
+                  </svg>
+                </div>
+                <h3 class="text-lg font-bold text-slate-900 mb-2">Fitur Satuan À La Carte (Serba Rp 9.999)</h3>
+                <p class="text-sm text-slate-600 leading-relaxed">
+                  Pembelian satuan sekali bayar untuk pengguna Free (+1 Slot Akun 30 Hari, 10× Instant Sync, AI Audit 1× Klik, Cetak PDF Resmi) dengan <strong>efek tangga upgrade</strong> hemat ke Premium.
+                </p>
+              </div>
+              <a href="#avelta/harga" class="mt-5 inline-flex items-center gap-1.5 text-xs font-bold text-teal-700 hover:text-teal-900">
+                <span>Lihat katalog Rp 9.999</span>
+                <span>&rarr;</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3. KEAMANAN DATA & KEPATUHAN REGULASI -->
+      <div class="py-16 bg-[#F0FDFA] border-y border-teal-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="max-w-3xl mb-10">
+            <span class="text-xs font-bold uppercase tracking-widest text-teal-700">Keamanan Data &amp; Kepatuhan Regulasi</span>
+            <h2 class="mt-2 text-2xl sm:text-3xl font-extrabold text-slate-900">
+              Privasi Terlindungi, Beroperasi Sesuai Standar Industri Keuangan
+            </h2>
+            <p class="mt-3 text-sm sm:text-base text-slate-600">
+              AVELTA bekerja secara <em>read-only</em>—sistem hanya membaca mutasi transaksi atas izinmu tanpa akses transfer dana maupun penyimpanan PIN perbankan.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+            <div class="bg-white p-6 rounded-2xl border border-teal-100 shadow-sm">
+              <div class="inline-flex px-3 py-1 rounded-full text-xs font-bold bg-teal-50 text-teal-700 mb-3">
+                SNAP BI (Read-Only)
+              </div>
+              <h3 class="font-bold text-slate-900 text-base mb-1.5">Standar API Terbuka</h3>
+              <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                Konektivitas perbankan dan e-wallet mengikuti Standar Nasional Open API Pembayaran (SNAP BI) dengan izin baca mutasi terbatas (<em>read-only</em>).
+              </p>
+            </div>
+
+            <div class="bg-white p-6 rounded-2xl border border-teal-100 shadow-sm">
+              <div class="inline-flex px-3 py-1 rounded-full text-xs font-bold bg-teal-50 text-teal-700 mb-3">
+                Kepatuhan UU PDP
+              </div>
+              <h3 class="font-bold text-slate-900 text-base mb-1.5">Perlindungan &amp; Kontrol Data</h3>
+              <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                Tunduk pada UU No. 27 Tahun 2022 (UU PDP), mencakup pemrosesan data statistik teragregasi &amp; anonim berbasis persetujuan serta hak kontrol/penghapusan data mandiri.
+              </p>
+            </div>
+
+            <div class="bg-white p-6 rounded-2xl border border-teal-100 shadow-sm">
+              <div class="inline-flex px-3 py-1 rounded-full text-xs font-bold bg-teal-50 text-teal-700 mb-3">
+                Enkripsi AES-256
+              </div>
+              <h3 class="font-bold text-slate-900 text-base mb-1.5">Transmisi &amp; Simpan Aman</h3>
+              <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                Seluruh jalur komunikasi data diamankan dengan enkripsi transmisi aman serta penyimpanan basis data dan token terenkripsi standar AES-256.
+              </p>
+            </div>
+
+            <div class="bg-white p-6 rounded-2xl border border-teal-100 shadow-sm">
+              <div class="inline-flex px-3 py-1 rounded-full text-xs font-bold bg-teal-50 text-teal-700 mb-3">
+                PSE Kominfo &amp; Sandbox OJK
+              </div>
+              <h3 class="font-bold text-slate-900 text-base mb-1.5">Keselarasan Regulasi</h3>
+              <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                Diselaraskan dengan ketentuan Penyelenggara Sistem Elektronik (PSE) Kominfo serta kerangka Regulatory Sandbox ITSK OJK.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 4. ALUR CARA KERJA (3 LANGKAH SEDERHANA) -->
+      <div class="py-16 lg:py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="text-center max-w-2xl mx-auto mb-12">
+            <span class="text-xs font-bold uppercase tracking-widest text-teal-600">Cara Kerja</span>
+            <h2 class="mt-2 text-2xl sm:text-4xl font-extrabold text-slate-900">
+              Mulai Teratur dalam 3 Langkah Sederhana
+            </h2>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+            <div class="relative p-7 rounded-3xl bg-white border border-teal-100 shadow-card">
+              <span class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-teal-500 text-white font-extrabold text-sm mb-4">1</span>
+              <h3 class="text-lg font-bold text-slate-900 mb-2">Download &amp; Tautkan Akun</h3>
+              <p class="text-sm text-slate-600 leading-relaxed">
+                Unduh aplikasi AVELTA di Android atau iOS, lalu hubungkan 2 akun gratis (1 Bank + 1 E-Wallet) atau hingga 10 akun penuh melalui akses <em>read-only</em> SNAP BI.
+              </p>
+            </div>
+
+            <div class="relative p-7 rounded-3xl bg-white border border-teal-100 shadow-card">
+              <span class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-teal-500 text-white font-extrabold text-sm mb-4">2</span>
+              <h3 class="text-lg font-bold text-slate-900 mb-2">Sync Otomatis &amp; Scan Struk OCR</h3>
+              <p class="text-sm text-slate-600 leading-relaxed">
+                Mutasi rekening tersinkronisasi otomatis dan struk tunai cukup difoto lewat OCR—semua langsung dikelompokkan rapi berdasarkan pos pengeluaran.
+              </p>
+            </div>
+
+            <div class="relative p-7 rounded-3xl bg-white border border-teal-100 shadow-card">
+              <span class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-teal-500 text-white font-extrabold text-sm mb-4">3</span>
+              <h3 class="text-lg font-bold text-slate-900 mb-2">Jalankan AI Audit &amp; Capai Target</h3>
+              <p class="text-sm text-slate-600 leading-relaxed">
+                Gunakan AI Smart Financial Advisor atau fitur satuan À La Carte Rp 9.999 untuk mengaudit pos boros dan mengamankan target tabungan bulananmu.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 5. FAQ SECTION -->
+      <div class="py-16 bg-[#F0FDFA] border-t border-teal-100">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="text-center mb-10">
+            <span class="text-xs font-bold uppercase tracking-widest text-teal-700">Pertanyaan Umum (FAQ)</span>
+            <h2 class="mt-2 text-2xl sm:text-3xl font-extrabold text-slate-900">
+              Hal yang Sering Ditanyakan Seputar AVELTA
+            </h2>
+          </div>
+
+          <div class="space-y-3.5" id="faqAccordion">
+            <!-- FAQ 1 -->
+            <div class="bg-white rounded-2xl border border-teal-100 overflow-hidden">
+              <button type="button" onclick="toggleFaq(this)" class="w-full px-6 py-4 text-left flex items-center justify-between gap-4 font-bold text-slate-900 text-sm sm:text-base cursor-pointer">
+                <span>Apakah aman menghubungkan akun bank dan e-wallet ke AVELTA?</span>
+                <span class="faq-icon text-teal-600 text-xl font-bold transition-transform">+</span>
+              </button>
+              <div class="faq-answer hidden px-6 pb-5 text-sm text-slate-600 leading-relaxed border-t border-slate-100 pt-3">
+                Aman. AVELTA menggunakan konektivitas API terbuka berstandar <strong>SNAP BI</strong> dengan izin baca terbatas (<em>read-only</em>) sehingga sistem tidak pernah dapat melakukan transfer dana ataupun menyimpan PIN transaksi. Seluruh data dilindungi enkripsi <strong>AES-256</strong> dan mengikuti aturan <strong>UU PDP</strong> termasuk hak kontrol penuh serta penghapusan data pengguna.
+              </div>
+            </div>
+
+            <!-- FAQ 2 -->
+            <div class="bg-white rounded-2xl border border-teal-100 overflow-hidden">
+              <button type="button" onclick="toggleFaq(this)" class="w-full px-6 py-4 text-left flex items-center justify-between gap-4 font-bold text-slate-900 text-sm sm:text-base cursor-pointer">
+                <span>Bagaimana cara kerja Scan Struk Belanja OCR &amp; AI Financial Audit?</span>
+                <span class="faq-icon text-teal-600 text-xl font-bold transition-transform">+</span>
+              </button>
+              <div class="faq-answer hidden px-6 pb-5 text-sm text-slate-600 leading-relaxed border-t border-slate-100 pt-3">
+                Cukup foto struk belanja fisik atau unggah bukti pembayaran; mesin <strong>OCR</strong> otomatis membaca merchant, tanggal, nominal, serta mengategorikannya bersama riwayat mutasi. Selanjutnya, <strong>AI Smart Financial Advisor &amp; Audit 1× Klik</strong> memetakan pola pengeluaran untuk mendeteksi kebocoran pos belanja dan memberi saran penghematan.
+              </div>
+            </div>
+
+            <!-- FAQ 3 -->
+            <div class="bg-white rounded-2xl border border-teal-100 overflow-hidden">
+              <button type="button" onclick="toggleFaq(this)" class="w-full px-6 py-4 text-left flex items-center justify-between gap-4 font-bold text-slate-900 text-sm sm:text-base cursor-pointer">
+                <span>Di mana saya bisa mengunduh aplikasi AVELTA dan mulai menggunakan akses awal?</span>
+                <span class="faq-icon text-teal-600 text-xl font-bold transition-transform">+</span>
+              </button>
+              <div class="faq-answer hidden px-6 pb-5 text-sm text-slate-600 leading-relaxed border-t border-slate-100 pt-3">
+                Aplikasi AVELTA tersedia untuk perangkat Android (Google Play Store) dan iOS (App Store). Klik tombol <strong>Download Aplikasi</strong> di bagian atas atau bawah halaman untuk memilih platform ponselmu dan langsung memakai Paket Free API (2 akun) secara gratis.
+              </div>
+            </div>
+
+            <!-- FAQ 4 -->
+            <div class="bg-white rounded-2xl border border-teal-100 overflow-hidden">
+              <button type="button" onclick="toggleFaq(this)" class="w-full px-6 py-4 text-left flex items-center justify-between gap-4 font-bold text-slate-900 text-sm sm:text-base cursor-pointer">
+                <span>Bagaimana pilihan paket Free, Premium, Tahunan, dan Fitur Satuan À La Carte?</span>
+                <span class="faq-icon text-teal-600 text-xl font-bold transition-transform">+</span>
+              </button>
+              <div class="faq-answer hidden px-6 pb-5 text-sm text-slate-600 leading-relaxed border-t border-slate-100 pt-3">
+                Kamu bisa memakai <strong>Paket Free API</strong> (Gratis, 2 akun: 1 Bank + 1 E-Wallet), <strong>Premium Bulanan</strong> (<strong>Rp 39.999/bln</strong> untuk 10 akun penuh: 5 Bank + 5 E-Wallet), atau <strong>Paket Tahunan</strong> (<strong>Rp 359.999/thn</strong> — promo <em>Bayar 9 Bulan, Gratis 3 Bulan</em>). Pengguna Free juga dapat membeli <strong>Fitur Satuan À La Carte serba Rp 9.999</strong> sekali bayar dengan efek tangga <em>upgrade</em> hemat ke Premium.
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 6. CTA PENUTUP SEBELUM FOOTER -->
+      <div class="py-16 bg-white">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="rounded-3xl bg-gradient-to-r from-teal-600 to-teal-500 p-8 sm:p-12 text-white flex flex-col md:flex-row items-center justify-between gap-8 shadow-soft">
+            <div class="space-y-3 text-center md:text-left max-w-xl">
+              <h2 class="text-2xl sm:text-3xl font-extrabold leading-tight">
+                Siap Punya Kendali Penuh atas Keuanganmu Bulan Ini?
+              </h2>
+              <p class="text-teal-50 text-sm sm:text-base">
+                Download aplikasi AVELTA sekarang di Android atau iOS. Mulai gratis dengan 2 akun terhubung dan nikmati otomatisasi pencatatan bebas ribet.
+              </p>
+            </div>
+            <div class="flex flex-col sm:flex-row gap-3 shrink-0 w-full md:w-auto">
+              <button
+                type="button"
+                onclick="openDownloadModal('Aplikasi AVELTA (Android & iOS)')"
+                class="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full bg-white text-teal-700 font-bold text-sm hover:bg-teal-50 transition-colors cursor-pointer"
+              >
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
+                </svg>
+                <span>Download Aplikasi</span>
+              </button>
+              <a
+                href="#avelta/harga"
+                class="px-7 py-3.5 rounded-full bg-teal-700/60 border border-teal-300/40 text-white font-semibold text-sm hover:bg-teal-700 transition-colors text-center"
+              >
+                Bandingkan Paket
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- =========================================================
+         VIEW 2: HARGA (#avelta/harga) — SESUAI SKEMA TUGAS 6
+         ========================================================= -->
+    <section id="view-harga" class="view-section">
+      <div class="bg-gradient-to-b from-[#F0FDFA] to-white pt-12 pb-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+          <!-- Header Halaman Harga -->
+          <div class="text-center max-w-3xl mx-auto mb-12">
+            <span class="inline-block px-3.5 py-1 rounded-full bg-teal-50 border border-teal-200 text-teal-700 text-xs font-bold uppercase tracking-wider mb-3">
+              Paket &amp; Harga Transparan
+            </span>
+            <h1 class="text-3xl sm:text-5xl font-extrabold text-slate-900 tracking-tight">
+              Pilih Paket Sesuai Ritme Finansialmu
+            </h1>
+            <p class="mt-4 text-sm sm:text-base text-slate-600">
+              Mulai gratis dengan 2 akun terhubung, nikmati 10 akun penuh pada paket berlangganan, atau beli <strong>Fitur Satuan À La Carte serba Rp 9.999</strong> sesuai kebutuhanmu.
+            </p>
+          </div>
+
+          <!-- Grid 3 Paket Utama -->
+          <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 items-stretch mb-16">
+
+            <!-- Paket 1: Paket Free API -->
+            <div class="rounded-3xl bg-white border border-slate-200 p-7 sm:p-8 flex flex-col justify-between shadow-card">
+              <div>
+                <div class="flex items-center justify-between mb-4">
+                  <span class="text-lg font-extrabold text-slate-900">Paket Free API</span>
+                  <span class="px-3 py-1 rounded-full text-xs font-semibold bg-slate-100 text-slate-600">Gratis Selamanya</span>
+                </div>
+                <p class="text-sm text-slate-500 mb-6">Cocok untuk mulai memantau arus kas inti dan mencoba fitur satuan.</p>
+                <div class="mb-6">
+                  <span class="text-4xl font-extrabold text-slate-900">Gratis</span>
+                  <span class="text-sm text-slate-500">/ selamanya</span>
+                </div>
+                <ul class="space-y-3 text-sm text-slate-700 border-t border-slate-100 pt-6">
+                  <li class="flex items-start gap-2.5">
+                    <span class="text-teal-600 font-bold">&#10003;</span>
+                    <span><strong>2 Akun</strong> terhubung (1 Bank + 1 E-Wallet)</span>
+                  </li>
+                  <li class="flex items-start gap-2.5">
+                    <span class="text-teal-600 font-bold">&#10003;</span>
+                    <span>Pencatatan &amp; kategorisasi transaksi dasar otomatis</span>
+                  </li>
+                  <li class="flex items-start gap-2.5">
+                    <span class="text-teal-600 font-bold">&#10003;</span>
+                    <span>Akses pembelian <strong>Fitur Satuan À La Carte</strong> serba Rp 9.999</span>
+                  </li>
+                </ul>
+              </div>
+              <button
+                type="button"
+                onclick="openDownloadModal('Paket Free API (Gratis — 2 Akun)')"
+                class="mt-8 w-full py-3.5 px-5 rounded-full text-sm font-bold text-teal-700 bg-teal-50 hover:bg-teal-100 border border-teal-200 transition-colors cursor-pointer"
+              >
+                Download &amp; Mulai Gratis
+              </button>
+            </div>
+
+            <!-- Paket 2: Paket Premium Bulanan -->
+            <div class="relative rounded-3xl bg-white border-2 border-teal-500 p-7 sm:p-8 flex flex-col justify-between shadow-soft">
+              <div class="absolute -top-3.5 right-6 px-3.5 py-1 rounded-full bg-teal-500 text-white text-xs font-bold shadow-sm">
+                Paling Populer
+              </div>
+              <div>
+                <div class="flex items-center justify-between mb-4">
+                  <span class="text-lg font-extrabold text-slate-900">Paket Premium Bulanan</span>
+                  <span class="px-3 py-1 rounded-full text-xs font-semibold bg-teal-50 text-teal-700">10 Akun Penuh</span>
+                </div>
+                <p class="text-sm text-slate-500 mb-6">Otomatisasi penuh lintas seluruh rekening dan dompet digitalmu.</p>
+                <div class="mb-6">
+                  <span class="text-4xl font-extrabold text-slate-900">Rp 39.999</span>
+                  <span class="text-sm text-slate-500">/ bulan</span>
+                </div>
+                <ul class="space-y-3 text-sm text-slate-700 border-t border-slate-100 pt-6">
+                  <li class="flex items-start gap-2.5">
+                    <span class="text-teal-600 font-bold">&#10003;</span>
+                    <span><strong>10 Akun Penuh</strong> (5 Bank + 5 E-Wallet)</span>
+                  </li>
+                  <li class="flex items-start gap-2.5">
+                    <span class="text-teal-600 font-bold">&#10003;</span>
+                    <span><strong>Real-time sync</strong> &amp; Scan Struk Belanja OCR tanpa batas</span>
+                  </li>
+                  <li class="flex items-start gap-2.5">
+                    <span class="text-teal-600 font-bold">&#10003;</span>
+                    <span><strong>AI Smart Financial Advisor</strong> &amp; Audit otomatis penuh</span>
+                  </li>
+                  <li class="flex items-start gap-2.5">
+                    <span class="text-teal-600 font-bold">&#10003;</span>
+                    <span>Cetak Laporan Mutasi PDF Resmi &amp; fitur tanpa batas</span>
+                  </li>
+                </ul>
+              </div>
+              <button
+                type="button"
+                onclick="openDownloadModal('Paket Premium Bulanan (Rp 39.999/bln)')"
+                class="mt-8 w-full py-3.5 px-5 rounded-full text-sm font-bold text-white bg-teal-500 hover:bg-teal-600 shadow-sm transition-colors cursor-pointer"
+              >
+                Download &amp; Pilih Premium
+              </button>
+            </div>
+
+            <!-- Paket 3: Paket Tahunan (Annual Plan — 10 Akun Penuh) -->
+            <div class="rounded-3xl bg-white border border-slate-200 p-7 sm:p-8 flex flex-col justify-between shadow-card">
+              <div>
+                <div class="flex items-center justify-between mb-4">
+                  <span class="text-lg font-extrabold text-slate-900">Paket Tahunan (Annual)</span>
+                  <span class="px-3 py-1 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-700">Hemat 25,0%</span>
+                </div>
+                <p class="text-sm text-slate-500 mb-4">Promo <strong>Bayar 9 Bulan, Gratis 3 Bulan</strong> untuk 10 akun penuh sepanjang tahun.</p>
+                <div class="mb-2">
+                  <span class="text-4xl font-extrabold text-slate-900">Rp 359.999</span>
+                  <span class="text-sm text-slate-500">/ tahun</span>
+                </div>
+                <p class="text-xs text-teal-700 font-semibold mb-6">
+                  Setara Rp 30.000/bln • Normal 12 bln Rp 479.988 (Hemat Rp 119.989)
+                </p>
+                <ul class="space-y-3 text-sm text-slate-700 border-t border-slate-100 pt-6">
+                  <li class="flex items-start gap-2.5">
+                    <span class="text-teal-600 font-bold">&#10003;</span>
+                    <span><strong>10 Akun Penuh</strong> (5 Bank + 5 E-Wallet) selama 12 bulan</span>
+                  </li>
+                  <li class="flex items-start gap-2.5">
+                    <span class="text-teal-600 font-bold">&#10003;</span>
+                    <span>Seluruh fitur <strong>Paket Premium Bulanan</strong> tanpa batas</span>
+                  </li>
+                  <li class="flex items-start gap-2.5">
+                    <span class="text-teal-600 font-bold">&#10003;</span>
+                    <span>Promo <strong>Bayar 9 Bulan, Gratis 3 Bulan</strong></span>
+                  </li>
+                </ul>
+              </div>
+              <button
+                type="button"
+                onclick="openDownloadModal('Paket Tahunan — Rp 359.999/thn (Bayar 9 Bln, Gratis 3 Bln)')"
+                class="mt-8 w-full py-3.5 px-5 rounded-full text-sm font-bold text-teal-700 bg-teal-50 hover:bg-teal-100 border border-teal-200 transition-colors cursor-pointer"
+              >
+                Download &amp; Ambil Paket Tahunan
+              </button>
+            </div>
+          </div>
+
+          <!-- Katalog Fitur Satuan À La Carte (Serba Rp 9.999 / sekali beli untuk pengguna Free) -->
+          <div class="rounded-3xl bg-[#F0FDFA] border border-teal-200 p-7 sm:p-10">
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+              <div>
+                <span class="text-xs font-bold uppercase tracking-widest text-teal-700">Sekali Beli untuk Pengguna Free</span>
+                <h2 class="mt-1 text-2xl sm:text-3xl font-extrabold text-slate-900">
+                  Katalog Fitur Satuan À La Carte (Serba Rp 9.999)
+                </h2>
+                <p class="mt-2 text-sm text-slate-600 max-w-3xl">
+                  Tetap di Paket Free API dan beli satuan hanya fitur yang kamu perlukan kapan saja langsung dari aplikasi.
+                </p>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+              <!-- Item 1 -->
+              <div class="bg-white rounded-2xl p-6 border border-teal-100 flex flex-col justify-between shadow-sm">
+                <div>
+                  <span class="inline-block px-2.5 py-1 rounded-lg bg-teal-50 text-teal-700 text-xs font-bold mb-3">Slot Ekstra</span>
+                  <h3 class="text-base font-bold text-slate-900">Tambah +1 Slot Akun Ekstra (30 Hari)</h3>
+                  <p class="mt-2 text-xs sm:text-sm text-slate-600 leading-relaxed">
+                    Tambahkan 1 koneksi rekening bank atau e-wallet ekstra aktif selama 30 hari di luar 2 slot bawaan Free.
+                  </p>
+                </div>
+                <div class="mt-6 pt-4 border-t border-slate-100 flex items-center justify-between gap-2">
+                  <div>
+                    <span class="text-lg font-extrabold text-slate-900">Rp 9.999</span>
+                    <span class="block text-[11px] text-slate-500">sekali beli</span>
+                  </div>
+                  <button
+                    type="button"
+                    onclick="openDownloadModal('À La Carte: Tambah +1 Slot Akun Ekstra 30 Hari (Rp 9.999)')"
+                    class="px-3.5 py-2 rounded-full text-xs font-bold text-white bg-teal-500 hover:bg-teal-600 transition-colors cursor-pointer"
+                  >
+                    Beli di App
+                  </button>
+                </div>
+              </div>
+
+              <!-- Item 2 -->
+              <div class="bg-white rounded-2xl p-6 border border-teal-100 flex flex-col justify-between shadow-sm">
+                <div>
+                  <span class="inline-block px-2.5 py-1 rounded-lg bg-teal-50 text-teal-700 text-xs font-bold mb-3">Kecepatan Sync</span>
+                  <h3 class="text-base font-bold text-slate-900">Paket 10× Instant Sync Real-Time</h3>
+                  <p class="mt-2 text-xs sm:text-sm text-slate-600 leading-relaxed">
+                    Kuota 10 kali penarikan mutasi rekening instan secara <em>real-time</em> kapan pun kamu butuh cek saldo terbaru.
+                  </p>
+                </div>
+                <div class="mt-6 pt-4 border-t border-slate-100 flex items-center justify-between gap-2">
+                  <div>
+                    <span class="text-lg font-extrabold text-slate-900">Rp 9.999</span>
+                    <span class="block text-[11px] text-slate-500">sekali beli</span>
+                  </div>
+                  <button
+                    type="button"
+                    onclick="openDownloadModal('À La Carte: Paket 10× Instant Sync Real-Time (Rp 9.999)')"
+                    class="px-3.5 py-2 rounded-full text-xs font-bold text-white bg-teal-500 hover:bg-teal-600 transition-colors cursor-pointer"
+                  >
+                    Beli di App
+                  </button>
+                </div>
+              </div>
+
+              <!-- Item 3 -->
+              <div class="bg-white rounded-2xl p-6 border border-teal-100 flex flex-col justify-between shadow-sm">
+                <div>
+                  <span class="inline-block px-2.5 py-1 rounded-lg bg-teal-50 text-teal-700 text-xs font-bold mb-3">Analisis AI</span>
+                  <h3 class="text-base font-bold text-slate-900">AI Financial Audit 1× Klik</h3>
+                  <p class="mt-2 text-xs sm:text-sm text-slate-600 leading-relaxed">
+                    Pemindaian menyeluruh oleh AI Smart Financial Advisor untuk menemukan pos pengeluaran bocor dan saran hemat.
+                  </p>
+                </div>
+                <div class="mt-6 pt-4 border-t border-slate-100 flex items-center justify-between gap-2">
+                  <div>
+                    <span class="text-lg font-extrabold text-slate-900">Rp 9.999</span>
+                    <span class="block text-[11px] text-slate-500">sekali beli</span>
+                  </div>
+                  <button
+                    type="button"
+                    onclick="openDownloadModal('À La Carte: AI Financial Audit 1× Klik (Rp 9.999)')"
+                    class="px-3.5 py-2 rounded-full text-xs font-bold text-white bg-teal-500 hover:bg-teal-600 transition-colors cursor-pointer"
+                  >
+                    Beli di App
+                  </button>
+                </div>
+              </div>
+
+              <!-- Item 4 -->
+              <div class="bg-white rounded-2xl p-6 border border-teal-100 flex flex-col justify-between shadow-sm">
+                <div>
+                  <span class="inline-block px-2.5 py-1 rounded-lg bg-teal-50 text-teal-700 text-xs font-bold mb-3">Dokumen Resmi</span>
+                  <h3 class="text-base font-bold text-slate-900">Cetak Laporan Mutasi PDF Resmi</h3>
+                  <p class="mt-2 text-xs sm:text-sm text-slate-600 leading-relaxed">
+                    Ekspor rekap mutasi gabungan dan ringkasan arus kas dalam format PDF rapi untuk kebutuhan administrasi pribadi.
+                  </p>
+                </div>
+                <div class="mt-6 pt-4 border-t border-slate-100 flex items-center justify-between gap-2">
+                  <div>
+                    <span class="text-lg font-extrabold text-slate-900">Rp 9.999</span>
+                    <span class="block text-[11px] text-slate-500">sekali beli</span>
+                  </div>
+                  <button
+                    type="button"
+                    onclick="openDownloadModal('À La Carte: Cetak Laporan Mutasi PDF Resmi (Rp 9.999)')"
+                    class="px-3.5 py-2 rounded-full text-xs font-bold text-white bg-teal-500 hover:bg-teal-600 transition-colors cursor-pointer"
+                  >
+                    Beli di App
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Catatan Efek Tangga Upgrade -->
+            <div class="mt-7 p-5 rounded-2xl bg-white border border-teal-200 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+              <div class="space-y-1">
+                <p class="text-xs font-extrabold uppercase tracking-wider text-teal-700">Efek Tangga Upgrade Hemat</p>
+                <p class="text-sm text-slate-700 leading-relaxed">
+                  Sudah membeli 3 item eceran À La Carte senilai <strong>Rp 29.997</strong>? Dapatkan penawaran <em>upgrade</em> cukup menambah <strong>Rp 10.002</strong> untuk langsung membuka seluruh fitur <strong>Paket Premium (Rp 39.999/bln)</strong> dengan 10 akun penuh tanpa batas!
+                </p>
+              </div>
+              <button
+                type="button"
+                onclick="openDownloadModal('Upgrade Tangga Hemat ke Paket Premium (Rp 39.999/bln)')"
+                class="shrink-0 px-5 py-2.5 rounded-full bg-teal-600 hover:bg-teal-700 text-white text-xs font-bold transition-colors cursor-pointer"
+              >
+                Download Aplikasi
+              </button>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         VIEW 3: TIM (#avelta/tim) — DIPISAHKAN FOUNDER & TIM FOUNDER
+         ========================================================= -->
+    <section id="view-tim" class="view-section">
+      <div class="bg-gradient-to-b from-[#F0FDFA] to-white pt-12 pb-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+          <!-- Header Halaman Tim -->
+          <div class="text-center max-w-3xl mx-auto mb-14">
+            <span class="inline-block px-3.5 py-1 rounded-full bg-teal-50 border border-teal-200 text-teal-700 text-xs font-bold uppercase tracking-widest mb-3">
+              TIM PENDIRI AVELTA
+            </span>
+            <h1 class="text-3xl sm:text-5xl font-extrabold text-slate-900 tracking-tight">
+              7 kreator di balik kendali finansialmu
+            </h1>
+            <p class="mt-4 text-sm sm:text-base text-slate-600 leading-relaxed">
+              Tim lintas disiplin yang memadukan kepemimpinan strategis, desain produk berpusat pada pengguna, arsitektur integrasi Open API, tata kelola perlindungan data, dan kemitraan regulasi fintech.
+            </p>
+          </div>
+
+          <!-- KELOMPOK 1: FOUNDER (3 Anggota) -->
+          <div class="mb-14">
+            <div class="flex items-center gap-3 mb-7">
+              <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900">Founder</h2>
+              <div class="h-px flex-1 bg-teal-100"></div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+              <!-- 1. Syaakiroh Zaahidah -->
+              <article class="bg-white rounded-3xl border border-teal-100 p-7 shadow-card hover:shadow-soft transition-all flex flex-col items-center text-center">
+                <div class="w-32 h-32 rounded-full overflow-hidden border-4 border-teal-100 bg-[#F0FDFA] shadow-sm mb-5 shrink-0">
+                  <img
+                    src="Syakiroh Zaahidah_CEO.jpg"
+                    alt="Syaakiroh Zaahidah"
+                    class="w-full h-full object-cover object-top"
+                    onerror="this.style.display='none';this.nextElementSibling.classList.remove('hidden');"
+                  />
+                  <div class="hidden w-full h-full flex items-center justify-center bg-teal-50 text-teal-700 font-extrabold text-2xl">SZ</div>
+                </div>
+                <h3 class="text-lg font-extrabold text-slate-900">Syaakiroh Zaahidah</h3>
+                <p class="text-xs font-bold text-teal-600 mt-1">Chief Executive Officer (CEO)</p>
+                <p class="mt-4 pt-4 border-t border-slate-100 text-sm text-slate-600 leading-relaxed">
+                  Kepemimpinan strategis, visi bisnis jangka panjang, pengambil keputusan akhir, dan representasi utama perusahaan dengan investor serta pemangku kepentingan.
+                </p>
+              </article>
+
+              <!-- 2. Salza Khoerunisa -->
+              <article class="bg-white rounded-3xl border border-teal-100 p-7 shadow-card hover:shadow-soft transition-all flex flex-col items-center text-center">
+                <div class="w-32 h-32 rounded-full overflow-hidden border-4 border-teal-100 bg-[#F0FDFA] shadow-sm mb-5 shrink-0">
+                  <img
+                    src="Salza Khoerunisa_CPO.jpg"
+                    alt="Salza Khoerunisa"
+                    class="w-full h-full object-cover object-top"
+                    onerror="this.style.display='none';this.nextElementSibling.classList.remove('hidden');"
+                  />
+                  <div class="hidden w-full h-full flex items-center justify-center bg-teal-50 text-teal-700 font-extrabold text-2xl">SK</div>
+                </div>
+                <h3 class="text-lg font-extrabold text-slate-900">Salza Khoerunisa</h3>
+                <p class="text-xs font-bold text-teal-600 mt-1">Chief Product Officer (CPO)</p>
+                <p class="mt-4 pt-4 border-t border-slate-100 text-sm text-slate-600 leading-relaxed">
+                  Perancangan <em>product roadmap</em> aplikasi AVELTA, sistem desain UI/UX, pengujian prototipe MVP, serta pengalaman integrasi otomatis multi-akun yang intuitif bagi pengguna.
+                </p>
+              </article>
+
+              <!-- 3. Aniza Zulfa Ramadani -->
+              <article class="bg-white rounded-3xl border border-teal-100 p-7 shadow-card hover:shadow-soft transition-all flex flex-col items-center text-center">
+                <div class="w-32 h-32 rounded-full overflow-hidden border-4 border-teal-100 bg-[#F0FDFA] shadow-sm mb-5 shrink-0">
+                  <img
+                    src="Aniza Zulfa Ramadani_CFO.jpg"
+                    alt="Aniza Zulfa Ramadani"
+                    class="w-full h-full object-cover object-top"
+                    onerror="this.style.display='none';this.nextElementSibling.classList.remove('hidden');"
+                  />
+                  <div class="hidden w-full h-full flex items-center justify-center bg-teal-50 text-teal-700 font-extrabold text-2xl">AZ</div>
+                </div>
+                <h3 class="text-lg font-extrabold text-slate-900">Aniza Zulfa Ramadani</h3>
+                <p class="text-xs font-bold text-teal-600 mt-1">Chief Financial Officer (CFO)</p>
+                <p class="mt-4 pt-4 border-t border-slate-100 text-sm text-slate-600 leading-relaxed">
+                  Pengelolaan model profitabilitas, pengendalian anggaran pra-peluncuran dan arus kas (<em>cash flow</em>), serta tata kelola administrasi keuangan.
+                </p>
+              </article>
+            </div>
+          </div>
+
+          <!-- KELOMPOK 2: TIM FOUNDER (4 Anggota) -->
+          <div>
+            <div class="flex items-center gap-3 mb-7">
+              <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900">Tim Founder</h2>
+              <div class="h-px flex-1 bg-teal-100"></div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+              <!-- 4. Adam Muhammad Hanafi -->
+              <article class="bg-white rounded-3xl border border-teal-100 p-6 shadow-card hover:shadow-soft transition-all flex flex-col items-center text-center">
+                <div class="w-28 h-28 rounded-full overflow-hidden border-4 border-teal-100 bg-[#F0FDFA] shadow-sm mb-4 shrink-0">
+                  <img
+                    src="Adam Muhammad Hanafi_Leader of Technology and Engineer.jpg"
+                    alt="Adam Muhammad Hanafi"
+                    class="w-full h-full object-cover object-top"
+                    onerror="this.style.display='none';this.nextElementSibling.classList.remove('hidden');"
+                  />
+                  <div class="hidden w-full h-full flex items-center justify-center bg-teal-50 text-teal-700 font-extrabold text-2xl">AM</div>
+                </div>
+                <h3 class="text-base sm:text-lg font-extrabold text-slate-900">Adam Muhammad Hanafi</h3>
+                <p class="text-xs font-bold text-teal-600 mt-1">Lead Tech &amp; Integration Engineer</p>
+                <p class="mt-3.5 pt-3.5 border-t border-slate-100 text-sm text-slate-600 leading-relaxed">
+                  Arsitektur sistem menyeluruh, keamanan siber, integrasi API <em>Open Finance</em> berstandar SNAP BI, serta mitigasi celah keamanan.
+                </p>
+              </article>
+
+              <!-- 5. Lalu Muhammad Asykal Yazid -->
+              <article class="bg-white rounded-3xl border border-teal-100 p-6 shadow-card hover:shadow-soft transition-all flex flex-col items-center text-center">
+                <div class="w-28 h-28 rounded-full overflow-hidden border-4 border-teal-100 bg-[#F0FDFA] shadow-sm mb-4 shrink-0">
+                  <img
+                    src="Lalu Muhammad Asykal Yazid_Marketing.jpg"
+                    alt="Lalu Muhammad Asykal Yazid"
+                    class="w-full h-full object-cover object-top"
+                    onerror="this.style.display='none';this.nextElementSibling.classList.remove('hidden');"
+                  />
+                  <div class="hidden w-full h-full flex items-center justify-center bg-teal-50 text-teal-700 font-extrabold text-2xl">LM</div>
+                </div>
+                <h3 class="text-base sm:text-lg font-extrabold text-slate-900">Lalu Muhammad Asykal Yazid</h3>
+                <p class="text-xs font-bold text-teal-600 mt-1">Growth &amp; Marketing Manager</p>
+                <p class="mt-3.5 pt-3.5 border-t border-slate-100 text-sm text-slate-600 leading-relaxed">
+                  Strategi <em>go-to-market</em>, kampanye akuisisi pengguna segmen pekerja muda &amp; Gen Z/Milenial perkotaan, serta manajemen kanal digital.
+                </p>
+              </article>
+
+              <!-- 6. Muhamad Naufal Abdurohman -->
+              <article class="bg-white rounded-3xl border border-teal-100 p-6 shadow-card hover:shadow-soft transition-all flex flex-col items-center text-center">
+                <div class="w-28 h-28 rounded-full overflow-hidden border-4 border-teal-100 bg-[#F0FDFA] shadow-sm mb-4 shrink-0">
+                  <img
+                    src="Muhamad Naufal Abdurohman_Data Analyst & DPO.jpg"
+                    alt="Muhamad Naufal Abdurohman"
+                    class="w-full h-full object-cover object-top"
+                    onerror="this.style.display='none';this.nextElementSibling.classList.remove('hidden');"
+                  />
+                  <div class="hidden w-full h-full flex items-center justify-center bg-teal-50 text-teal-700 font-extrabold text-2xl">MN</div>
+                </div>
+                <h3 class="text-base sm:text-lg font-extrabold text-slate-900">Muhamad Naufal Abdurohman</h3>
+                <p class="text-xs font-bold text-teal-600 mt-1">Data Analyst &amp; DPO</p>
+                <p class="mt-3.5 pt-3.5 border-t border-slate-100 text-sm text-slate-600 leading-relaxed">
+                  Analisis data pasar, tata kelola agregasi dan anonimisasi data statistik, serta pengawasan kepatuhan terhadap UU Pelindungan Data Pribadi (UU PDP).
+                </p>
+              </article>
+
+              <!-- 7. Silvi Fitria Ananda -->
+              <article class="bg-white rounded-3xl border border-teal-100 p-6 shadow-card hover:shadow-soft transition-all flex flex-col items-center text-center">
+                <div class="w-28 h-28 rounded-full overflow-hidden border-4 border-teal-100 bg-[#F0FDFA] shadow-sm mb-4 shrink-0">
+                  <img
+                    src="Silvi Fitria Ananda_Partnership&Regulacy Spesialis .jpg"
+                    alt="Silvi Fitria Ananda"
+                    class="w-full h-full object-cover object-top"
+                    onerror="this.style.display='none';this.nextElementSibling.classList.remove('hidden');"
+                  />
+                  <div class="hidden w-full h-full flex items-center justify-center bg-teal-50 text-teal-700 font-extrabold text-2xl">SF</div>
+                </div>
+                <h3 class="text-base sm:text-lg font-extrabold text-slate-900">Silvi Fitria Ananda</h3>
+                <p class="text-xs font-bold text-teal-600 mt-1">Partnership &amp; Regulatory Specialist</p>
+                <p class="mt-3.5 pt-3.5 border-t border-slate-100 text-sm text-slate-600 leading-relaxed">
+                  Kemitraan strategis dengan penyedia API <em>Open Finance</em>/perbankan/<em>e-wallet</em>, penyusunan perjanjian kerja sama, dan kepatuhan regulasi OJK/BI/PSE.
+                </p>
+              </article>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ==================== FOOTER (KONSISTEN DI SEMUA HALAMAN — TANPA NEWSLETTER) ==================== -->
+  <footer class="bg-slate-900 text-slate-300 border-t border-slate-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-14 pb-10">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 pb-12 border-b border-slate-800">
+
+        <!-- Kolom 1: Informasi Kontak & Alamat -->
+        <div class="lg:col-span-4 space-y-4">
+          <div class="inline-flex items-center bg-white rounded-xl px-3.5 py-2 h-12 w-36 overflow-hidden">
+            <img
+              src="AVELTA (1).PNG"
+              alt="Logo AVELTA"
+              class="h-full w-full object-contain object-left"
+              onerror="if(this.src.indexOf('AVELTA.PNG')===-1){this.src='AVELTA.PNG';}else{this.style.display='none';this.nextElementSibling.classList.remove('hidden');}"
+            />
+            <span class="hidden text-lg font-extrabold text-teal-700">AVELTA</span>
+          </div>
+          <p class="text-sm text-slate-400 leading-relaxed">
+            Smarter Finance, Brighter Tomorrow. Platform manajemen keuangan otomatis bagi generasi Milenial dan Gen Z.
+          </p>
+          <ul class="space-y-2.5 text-sm text-slate-300 pt-1">
+            <li class="flex items-start gap-2.5">
+              <span class="text-teal-400 font-semibold shrink-0">Telp:</span>
+              <a href="tel:02181779276" class="hover:text-teal-400 transition-colors">(021)8177-9276</a>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <span class="text-teal-400 font-semibold shrink-0">Email:</span>
+              <a href="mailto:avelta@smart.co.id" class="hover:text-teal-400 transition-colors">avelta@smart.co.id</a>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <span class="text-teal-400 font-semibold shrink-0">Alamat:</span>
+              <span>Gedung Cyber 2, Lantai 15, Jl. Merdeka No. 91, Kuningan Timur, Setiabudi, Jakarta Selatan 12950</span>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Kolom 2: Navigasi & Fitur Populer -->
+        <div class="lg:col-span-3 space-y-4">
+          <h3 class="text-sm font-bold uppercase tracking-wider text-white">Navigasi &amp; Fitur Populer</h3>
+          <ul class="space-y-2.5 text-sm">
+            <li><a href="#avelta/beranda" class="hover:text-teal-400 transition-colors">Beranda</a></li>
+            <li><a href="#avelta/harga" class="hover:text-teal-400 transition-colors">Paket &amp; Harga À La Carte</a></li>
+            <li><a href="#avelta/tim" class="hover:text-teal-400 transition-colors">Tim Pendiri AVELTA</a></li>
+            <li>
+              <button type="button" onclick="openFeatureModal('sync')" class="hover:text-teal-400 transition-colors text-left cursor-pointer">
+                Sync 10 Akun Bank &amp; E-Wallet
+              </button>
+            </li>
+            <li>
+              <button type="button" onclick="openFeatureModal('ocr')" class="hover:text-teal-400 transition-colors text-left cursor-pointer">
+                Scan Struk Belanja OCR
+              </button>
+            </li>
+            <li>
+              <button type="button" onclick="openFeatureModal('ai')" class="hover:text-teal-400 transition-colors text-left cursor-pointer">
+                AI Smart Financial Advisor
+              </button>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Kolom 3: Media Sosial & Komunitas -->
+        <div class="lg:col-span-2 space-y-4">
+          <h3 class="text-sm font-bold uppercase tracking-wider text-white">Media Sosial &amp; Komunitas</h3>
+          <ul class="space-y-3 text-sm">
+            <li>
+              <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2.5 hover:text-teal-400 transition-colors">
+                <svg class="w-4 h-4 text-teal-400" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+                <span>Instagram</span>
+              </a>
+            </li>
+            <li>
+              <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2.5 hover:text-teal-400 transition-colors">
+                <svg class="w-4 h-4 text-teal-400" fill="currentColor" viewBox="0 0 24 24"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg>
+                <span>LinkedIn</span>
+              </a>
+            </li>
+            <li>
+              <a href="https://youtube.com" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2.5 hover:text-teal-400 transition-colors">
+                <svg class="w-4 h-4 text-teal-400" fill="currentColor" viewBox="0 0 24 24"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+                <span>YouTube</span>
+              </a>
+            </li>
+            <li>
+              <button type="button" onclick="openDownloadModal('Aplikasi & Komunitas Finansial AVELTA')" class="inline-flex items-center gap-2.5 hover:text-teal-400 transition-colors cursor-pointer">
+                <svg class="w-4 h-4 text-teal-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+                <span>Komunitas</span>
+              </button>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Kolom 4: Aksi Download Aplikasi (Pengganti Newsletter) -->
+        <div class="lg:col-span-3 space-y-4">
+          <h3 class="text-sm font-bold uppercase tracking-wider text-white">Download Aplikasi</h3>
+          <p class="text-sm text-slate-400 leading-relaxed">
+            Pasang AVELTA di ponsel Android atau iPhone untuk mulai kelola arus kas otomatis setiap hari.
+          </p>
+          <div class="space-y-2.5 pt-1">
+            <button
+              type="button"
+              onclick="openDownloadModal('Google Play Store (Android)')"
+              class="w-full py-2.5 px-4 rounded-xl bg-teal-500 hover:bg-teal-600 text-white text-sm font-bold transition-colors flex items-center justify-center gap-2 cursor-pointer"
+            >
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
+              </svg>
+              <span>Google Play (Android)</span>
+            </button>
+            <button
+              type="button"
+              onclick="openDownloadModal('Apple App Store (iOS)')"
+              class="w-full py-2.5 px-4 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-white text-sm font-semibold transition-colors flex items-center justify-center gap-2 cursor-pointer"
+            >
+              <svg class="w-4 h-4 text-teal-400" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
+              </svg>
+              <span>App Store (iOS)</span>
+            </button>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Baris Bawah Footer: Hak Cipta, Legal Modal & Back to Top -->
+      <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-400">
+        <p>&copy; 2026 AVELTA. Hak cipta dilindungi.</p>
+
+        <div class="flex flex-wrap items-center justify-center gap-5">
+          <button type="button" onclick="openLegalModal('privacy')" class="hover:text-teal-400 transition-colors cursor-pointer">
+            Privacy Policy
+          </button>
+          <button type="button" onclick="openLegalModal('terms')" class="hover:text-teal-400 transition-colors cursor-pointer">
+            Terms of Service
+          </button>
+          <button type="button" onclick="openLegalModal('disclaimer')" class="hover:text-teal-400 transition-colors cursor-pointer">
+            Disclaimer
+          </button>
+
+          <button
+            type="button"
+            onclick="scrollToTop()"
+            class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-slate-800 hover:bg-teal-600 text-slate-200 hover:text-white font-semibold transition-colors cursor-pointer"
+          >
+            <span>Back to Top</span>
+            <span>&uarr;</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== MODAL INTERAKTIF (FITUR, LEGAL & DOWNLOAD APLIKASI) ==================== -->
+  <div id="globalModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/60 backdrop-blur-xs p-4" role="dialog" aria-modal="true">
+    <div class="bg-white rounded-3xl max-w-lg w-full p-6 sm:p-7 border border-teal-100 shadow-2xl relative">
+      <button
+        type="button"
+        onclick="closeGlobalModal()"
+        aria-label="Tutup Modal"
+        class="absolute top-5 right-5 w-8 h-8 rounded-full bg-slate-100 hover:bg-teal-50 text-slate-600 hover:text-teal-700 flex items-center justify-center font-bold cursor-pointer"
+      >
+        &times;
+      </button>
+
+      <div id="modalContent"></div>
+    </div>
+  </div>
+
+  <!-- ==================== JAVASCRIPT ROUTING & INTERAKSI ==================== -->
+  <script>
+    // 1. Multi-View Hash Router (#avelta/beranda, #avelta/harga, #avelta/tim)
+    const validRoutes = ['beranda', 'harga', 'tim'];
+
+    function navigateToHash() {
+      let rawHash = window.location.hash.replace('#', '').trim();
+      let route = 'beranda';
+
+      if (rawHash.startsWith('avelta/')) {
+        const candidate = rawHash.split('/')[1];
+        if (validRoutes.includes(candidate)) {
+          route = candidate;
+        } else {
+          window.location.hash = '#avelta/beranda';
+          return;
+        }
+      } else {
+        window.location.hash = '#avelta/beranda';
+        return;
+      }
+
+      document.querySelectorAll('.view-section').forEach((sec) => {
+        sec.classList.remove('active');
+      });
+      const activeSection = document.getElementById('view-' + route);
+      if (activeSection) {
+        activeSection.classList.add('active');
+      }
+
+      document.querySelectorAll('.nav-link').forEach((link) => {
+        link.classList.toggle('active', link.dataset.route === route);
+      });
+      document.querySelectorAll('.mobile-nav-link').forEach((link) => {
+        if (link.dataset.route === route) {
+          link.classList.add('bg-teal-50', 'text-teal-700');
+        } else {
+          link.classList.remove('bg-teal-50', 'text-teal-700');
+        }
+      });
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    window.addEventListener('hashchange', navigateToHash);
+    window.addEventListener('DOMContentLoaded', () => {
+      if (!window.location.hash) {
+        window.location.hash = '#avelta/beranda';
+      } else {
+        navigateToHash();
+      }
+    });
+
+    // 2. Menu Mobile Toggle
+    function toggleMobileMenu() {
+      const menu = document.getElementById('mobileMenu');
+      const btn = document.getElementById('mobileMenuBtn');
+      const iconOpen = document.getElementById('menuIconOpen');
+      const iconClose = document.getElementById('menuIconClose');
+      const isHidden = menu.classList.contains('hidden');
+
+      menu.classList.toggle('hidden');
+      btn.setAttribute('aria-expanded', String(isHidden));
+      iconOpen.classList.toggle('hidden');
+      iconClose.classList.toggle('hidden');
+    }
+
+    function closeMobileMenu() {
+      const menu = document.getElementById('mobileMenu');
+      const btn = document.getElementById('mobileMenuBtn');
+      const iconOpen = document.getElementById('menuIconOpen');
+      const iconClose = document.getElementById('menuIconClose');
+
+      if (!menu.classList.contains('hidden')) {
+        menu.classList.add('hidden');
+        btn.setAttribute('aria-expanded', 'false');
+        iconOpen.classList.remove('hidden');
+        iconClose.classList.add('hidden');
+      }
+    }
+
+    // 3. Interaksi Sapaan & Tips Keuangan Maskot AVELTA dengan Animasi Speech Bubble Komik
+    const mascotTips = [
+      '"Halo! Aku AVA. Aturan 50/30/20 bikin gaji aman: sisihkan 20% tabungan di awal gajian sebelum jajan kopi kekinian!"',
+      '"Cuma butuh 1 fitur tambahan di paket Free? Pakai Fitur Satuan À La Carte serba Rp 9.999 aja—nggak perlu bayar penuh kalau belum butuh!"',
+      '"Belanja tunai? Langsung foto struknya pakai OCR AVELTA supaya tidak ada pengeluaran kecil yang diam-diam menguras dompet."',
+      '"Punya 5 rekening bank + 5 e-wallet? Paket Premium Rp 39.999/bln atau Tahunan Rp 359.999/thn (Bayar 9 Bln, Gratis 3 Bln) satukan semuanya!"',
+      '"Tenang, koneksi bank di AVELTA bersifat read-only berstandar SNAP BI dan terenkripsi AES-256—mutasi tercatat rapi tanpa akses transfer."'
+    ];
+    let currentTipIndex = 0;
+
+    function cycleMascotTip() {
+      currentTipIndex = (currentTipIndex + 1) % mascotTips.length;
+      const speechEl = document.getElementById('mascotSpeechText');
+      const badgeEl = document.getElementById('tipCounterBadge');
+      const bubbleEl = document.getElementById('comicSpeechBubble');
+
+      if (speechEl) {
+        speechEl.textContent = mascotTips[currentTipIndex];
+      }
+      if (badgeEl) {
+        badgeEl.textContent = `${currentTipIndex + 1} / ${mascotTips.length}`;
+      }
+      if (bubbleEl) {
+        bubbleEl.classList.remove('animate-bubble');
+        void bubbleEl.offsetWidth;
+        bubbleEl.classList.add('animate-bubble');
+      }
+    }
+
+    // 4. Accordion FAQ
+    function toggleFaq(buttonEl) {
+      const answerEl = buttonEl.nextElementSibling;
+      const iconEl = buttonEl.querySelector('.faq-icon');
+      const isHidden = answerEl.classList.contains('hidden');
+
+      answerEl.classList.toggle('hidden');
+      iconEl.textContent = isHidden ? '−' : '+';
+    }
+
+    // 5. Back to Top
+    function scrollToTop() {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // 6. Modal Sistem (Fitur Populer, Legal & Download Aplikasi)
+    function openGlobalModal(htmlContent) {
+      const modal = document.getElementById('globalModal');
+      const container = document.getElementById('modalContent');
+      container.innerHTML = htmlContent;
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeGlobalModal() {
+      const modal = document.getElementById('globalModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    document.getElementById('globalModal').addEventListener('click', (e) => {
+      if (e.target.id === 'globalModal') {
+        closeGlobalModal();
+      }
+    });
+
+    function openFeatureModal(type) {
+      const details = {
+        sync: {
+          badge: 'Konektivitas Multi-Akun',
+          title: 'Sync Multi-Akun Bank & E-Wallet (Read-Only)',
+          desc: 'Mulai dari 2 akun gratis pada Paket Free API (1 Bank + 1 E-Wallet) hingga 10 akun penuh pada Paket Premium (5 Bank + 5 E-Wallet). Seluruh penarikan mutasi menggunakan protokol SNAP BI read-only, dilengkapi opsi 10× Instant Sync Real-Time dan Cetak Laporan Mutasi PDF Resmi.'
+        },
+        ocr: {
+          badge: 'Otomatisasi Struk',
+          title: 'Scan Struk Belanja OCR',
+          desc: 'Pencatatan dan kategorisasi transaksi otomatis dari foto struk belanja tunai maupun digital yang dipadukan langsung dengan riwayat mutasi bank dan e-wallet dalam satu laporan arus kas.'
+        },
+        ai: {
+          badge: 'Asisten Cerdas',
+          title: 'AI Smart Financial Advisor & Audit 1× Klik',
+          desc: 'Menganalisis pola transaksi harian untuk mendeteksi kebocoran pos belanja, memberi peringatan batas pengeluaran, serta menyusun rekomendasi penghematan praktis. Tersedia penuh di paket Premium atau eceran Rp 9.999 untuk pengguna Free.'
+        }
+      };
+
+      const item = details[type];
+      if (!item) return;
+
+      openGlobalModal(`
+        <span class="inline-block px-3 py-1 rounded-full bg-teal-50 text-teal-700 text-xs font-bold mb-3">${item.badge}</span>
+        <h3 class="text-xl font-extrabold text-slate-900 mb-3">${item.title}</h3>
+        <p class="text-sm text-slate-600 leading-relaxed mb-6">${item.desc}</p>
+        <div class="flex flex-wrap gap-3">
+          <button type="button" onclick="openDownloadModal('${item.title}')" class="px-5 py-2.5 rounded-full bg-teal-500 hover:bg-teal-600 text-white text-sm font-bold cursor-pointer">
+            Download Aplikasi
+          </button>
+          <a href="#avelta/harga" onclick="closeGlobalModal()" class="px-5 py-2.5 rounded-full bg-teal-50 text-teal-700 text-sm font-semibold hover:bg-teal-100">
+            Lihat Opsi Paket
+          </a>
+        </div>
+      `);
+    }
+
+    function openLegalModal(docType) {
+      const legalDocs = {
+        privacy: {
+          title: 'Privacy Policy (Kebijakan Privasi)',
+          body: 'AVELTA berkomitmen melindungi data pribadi pengguna sesuai Undang-Undang No. 27 Tahun 2022 tentang Pelindungan Data Pribadi (UU PDP). Pemrosesan data mutasi dilakukan berdasarkan persetujuan eksplisitmu (termasuk opsi agregasi & anonimisasi data statistik), diamankan dengan enkripsi transmisi aman dan AES-256, serta disertai hak kontrol penuh dan penghapusan data permanen kapan saja.'
+        },
+        terms: {
+          title: 'Terms of Service (Ketentuan Layanan)',
+          body: 'Penggunaan layanan AVELTA tunduk pada ketentuan operasional platform digital. Pengguna bertanggung jawab menjaga kerahasiaan kredensial akun dan perangkat pribadi. Ketersediaan sinkronisasi mutasi bergantung pada konektivitas API penyedia layanan perbankan dan e-wallet terkait.'
+        },
+        disclaimer: {
+          title: 'Disclaimer (Penafian)',
+          body: 'AVELTA merupakan alat bantu pencatatan, penganggaran, dan analisis finansial pribadi berbasis otomatisasi (termasuk fitur OCR dan AI Smart Financial Advisor), bukan penasihat keuangan atau manajer investasi berlisensi. Keputusan keuangan dan investasi sepenuhnya merupakan tanggung jawab pengguna.'
+        }
+      };
+
+      const doc = legalDocs[docType];
+      if (!doc) return;
+
+      openGlobalModal(`
+        <span class="inline-block px-3 py-1 rounded-full bg-slate-100 text-slate-700 text-xs font-bold mb-3">Dokumen Legal AVELTA</span>
+        <h3 class="text-xl font-extrabold text-slate-900 mb-3">${doc.title}</h3>
+        <p class="text-sm text-slate-600 leading-relaxed mb-6">${doc.body}</p>
+        <button type="button" onclick="closeGlobalModal()" class="px-5 py-2.5 rounded-full bg-teal-500 hover:bg-teal-600 text-white text-sm font-bold cursor-pointer">
+          Saya Mengerti
+        </button>
+      `);
+    }
+
+    function openDownloadModal(selectedOption) {
+      openGlobalModal(`
+        <span class="inline-block px-3 py-1 rounded-full bg-teal-50 text-teal-700 text-xs font-bold mb-2">Unduh Aplikasi Resmi</span>
+        <h3 class="text-xl font-extrabold text-slate-900 mb-1">Download AVELTA Sekarang</h3>
+        <p class="text-xs text-slate-500 mb-5">Pilihan: <strong class="text-teal-700">${selectedOption}</strong></p>
+
+        <div class="space-y-3">
+          <button
+            type="button"
+            onclick="confirmAppDownload('Google Play Store (Android)', '${selectedOption.replace(/'/g, "\\'")}')"
+            class="w-full flex items-center justify-between p-4 rounded-2xl border border-teal-200 bg-[#F0FDFA] hover:bg-teal-50 transition-colors cursor-pointer text-left"
+          >
+            <div>
+              <p class="text-xs font-semibold text-teal-700">Untuk Pengguna Android</p>
+              <p class="text-base font-extrabold text-slate-900">Download di Google Play Store</p>
+            </div>
+            <span class="px-3.5 py-1.5 rounded-full bg-teal-500 text-white text-xs font-bold">Unduh</span>
+          </button>
+
+          <button
+            type="button"
+            onclick="confirmAppDownload('Apple App Store (iOS)', '${selectedOption.replace(/'/g, "\\'")}')"
+            class="w-full flex items-center justify-between p-4 rounded-2xl border border-slate-200 bg-white hover:bg-teal-50/60 transition-colors cursor-pointer text-left"
+          >
+            <div>
+              <p class="text-xs font-semibold text-slate-500">Untuk Pengguna iPhone / iOS</p>
+              <p class="text-base font-extrabold text-slate-900">Download di Apple App Store</p>
+            </div>
+            <span class="px-3.5 py-1.5 rounded-full bg-teal-600 text-white text-xs font-bold">Unduh</span>
+          </button>
+        </div>
+
+        <p class="mt-4 text-[11px] text-slate-500 text-center">
+          Gratis diunduh • Mendukung Android 10+ &amp; iOS 15+ • Keamanan terenkripsi AES-256
+        </p>
+      `);
+    }
+
+    function confirmAppDownload(storeName, optionName) {
+      openGlobalModal(`
+        <div class="text-center py-4">
+          <div class="w-12 h-12 rounded-full bg-teal-100 text-teal-600 flex items-center justify-center mx-auto mb-3 text-xl font-extrabold">&#10003;</div>
+          <h3 class="text-xl font-extrabold text-slate-900 mb-2">Mengarahkan ke ${storeName}</h3>
+          <p class="text-sm text-slate-600 leading-relaxed mb-5">
+            Paket instalasi <strong>AVELTA</strong> dengan preferensi <strong>${optionName}</strong> siap dipasang di perangkatmu.
+          </p>
+          <button type="button" onclick="closeGlobalModal()" class="px-6 py-2.5 rounded-full bg-teal-500 hover:bg-teal-600 text-white text-sm font-bold cursor-pointer">
+            Selesai
+          </button>
+        </div>
+      `);
+    }
+  </script>
+</body>
+</html>
